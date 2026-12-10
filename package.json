@@ -1,0 +1,8 @@
+{
+  "name": "entries-session-expired-oneliner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-line rewrite of the 'your session has expired, please log in again' notice, as funny and as painful as possible.",
+  "license": "MIT"
+}
