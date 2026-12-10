@@ -5,8 +5,19 @@
 // and as painful as possible. Deterministic: the same line every run.
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// The entry line. The joke lands on the last three words: the setup
+// reassures ("the login screen remembers you perfectly") and the punch
+// takes everything back — password, draft, and the whole afternoon.
 const LINE =
   "Your session has expired. The login screen remembers you perfectly; your password, your draft, and your afternoon do not.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE + "\n", "utf8");
+function resolveOutputDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+}
+
+function writeEntry(dir: string): void {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/entry.txt`, LINE + "\n", "utf8");
+}
+
+writeEntry(resolveOutputDir());
